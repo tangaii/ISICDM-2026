@@ -1,0 +1,13 @@
+Operating system       Linux x86_64 (Ubuntu 24.04 user space)
+Python                 3.12.3
+PyTorch distribution   2.9.0+ppu2.0.0
+PyTorch runtime        torch.__version__ 2.9.0, torch.version.cuda 12.9
+Accelerator            2 × PPU-ZW810E, 98,304 MiB each
+Driver and runtime     1.5.1-1d747a, HGGC 13.0, PPU-SMI 1.22
+Compute precision      BF16 autocast with FP32 model weights
+Probability precision SciPy expit and per-branch mean in FP64
+Container CPU quota    24 cores
+Container memory cap   168 GiB (including page cache)
+Original parity stack  NiBabel 5.5.0, NumPy 1.26.0
+Installable stack      NiBabel 5.4.0, NumPy 1.26.0 (requirements.txt)
+Validation scope       Single and dual PPU frozen inference, V2 fitting, synthesis and classifier training prechecks

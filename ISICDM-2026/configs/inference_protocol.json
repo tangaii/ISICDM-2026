@@ -1,0 +1,23 @@
+{
+  "status": "FROZEN",
+  "system": "V5+E16 G2",
+  "frozen_at_utc": "2026-12-07T10:05:37+00:00",
+  "test_queue_authorization": "AUTHORIZED_FORMAL_TEST80",
+  "test_labels_used": false,
+  "test_tuning": false,
+  "test_calibration": false,
+  "model_selection_after_test_read": false,
+  "source_suffix": "_plain_0000.nii.gz",
+  "case_id_rule": "filename.removesuffix(\"_plain_0000.nii.gz\")",
+  "retries": 2,
+  "prior_policy": "aorta hard prior must have >=32 voxels and nonzero projected tokens; otherwise BLOCKED",
+  "atomicity": "case NIfTI and case record atomically published after geometry/HU checks",
+  "fusion": {
+    "formula": "p_c=(expit(z_C503)+expit(z_C1208)+expit(z_C2026))/3; p_r=(expit(z_R503)+expit(z_R1208))/2; p_final=0.5*p_c+0.5*p_r",
+    "threshold": 0.5,
+    "sigmoid": "scipy.special.expit float64",
+    "logit_average": false,
+    "calibration": null,
+    "tta": false
+  }
+}

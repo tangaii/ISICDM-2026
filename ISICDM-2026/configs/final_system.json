@@ -1,0 +1,181 @@
+{
+  "status": "FROZEN",
+  "system": "V5+E16 G2",
+  "schema_version": 1,
+  "frozen_at_utc": "2026-12-07T10:05:37+00:00",
+  "generator": {
+    "name": "V5 aorta-aware coarse-to-fine CTA synthesis",
+    "protocol": "aorta-v5-residual-3d-2mm-v1",
+    "precision": "bf16",
+    "gain": 1.0,
+    "compact_batch_size": 96,
+    "native_reconstruction_batch_size": 24,
+    "channels_last_3d": true,
+    "weights": {
+      "v2": "weights/generation/generator_v2.pt",
+      "v4": "weights/generation/generator_v4.pt",
+      "v5_refiner": "weights/generation/refiner_v5.pt"
+    },
+    "total_segmentator": {
+      "version": "2.11.0",
+      "task": "total",
+      "roi_subset": [
+        "aorta"
+      ],
+      "fast": true,
+      "no_derived_masks": true,
+      "weights": {
+        "3mm": "weights/totalsegmentator/Dataset297_TotalSegmentator_total_3mm_1559subj",
+        "6mm": "weights/totalsegmentator/Dataset298_TotalSegmentator_total_6mm_1559subj"
+      }
+    }
+  },
+  "classification": {
+    "system_c": {
+      "architecture": "E10 DeltaFusionClassifier",
+      "members": [
+        {
+          "id": "C-503",
+          "seed": 503,
+          "weight": "weights/classification/C-503.pt",
+          "probability_weight": 0.16666666666666666
+        },
+        {
+          "id": "C-1208",
+          "seed": 1208,
+          "weight": "weights/classification/C-1208.pt",
+          "probability_weight": 0.16666666666666666
+        },
+        {
+          "id": "C-2026",
+          "seed": 2026,
+          "weight": "weights/classification/C-2026.pt",
+          "probability_weight": 0.16666666666666666
+        }
+      ]
+    },
+    "residual_aorta": {
+      "architecture": "E15 G1 RDeltaFusion(features=[\"aorta\"])",
+      "source": "E14 G2 full Train158",
+      "members": [
+        {
+          "id": "R-503",
+          "seed": 503,
+          "weight": "weights/classification/R-503.pt",
+          "probability_weight": 0.25
+        },
+        {
+          "id": "R-1208",
+          "seed": 1208,
+          "weight": "weights/classification/R-1208.pt",
+          "probability_weight": 0.25
+        }
+      ]
+    },
+    "input_dhw": [
+      224,
+      160,
+      160
+    ],
+    "spacing_mm": 1.5,
+    "patch_size": 16,
+    "patch_grid": [
+      14,
+      10,
+      10
+    ],
+    "precision": "bf16"
+  },
+  "fusion": {
+    "formula": "p_c=(expit(z_C503)+expit(z_C1208)+expit(z_C2026))/3; p_r=(expit(z_R503)+expit(z_R1208))/2; p_final=0.5*p_c+0.5*p_r",
+    "threshold": 0.5,
+    "sigmoid": "scipy.special.expit float64",
+    "logit_average": false,
+    "calibration": null,
+    "tta": false
+  },
+  "input": {
+    "suffix": "_plain_0000.nii.gz",
+    "authorized_queue": "official-unlabeled-Test80-supplied-at-runtime",
+    "expected_cases": 80
+  },
+  "outputs": {
+    "nifti_pattern": "{case_id}_enhance.nii.gz",
+    "hu_dtype": "int16",
+    "slope": 1.0,
+    "intercept": 0.0,
+    "csv_columns": [
+      "case_id",
+      "predicted_label",
+      "probability"
+    ]
+  },
+  "failure_policy": {
+    "transient_retries": 2,
+    "empty_or_invalid_aorta_prior": "BLOCKED",
+    "random_or_default_prediction": "forbidden",
+    "fallback": "none"
+  },
+  "weights": [
+    {
+      "role": "generator_v2",
+      "path": "weights/generation/generator_v2.pt",
+      "size": 1064701,
+      "sha256": "35e6a60597f5e318cfd6c5b3595a07ef96890b7161953c65be7573218ff273ce"
+    },
+    {
+      "role": "generator_v4",
+      "path": "weights/generation/generator_v4.pt",
+      "size": 3192741,
+      "sha256": "a85aa1e0f5ca1dadf276b1e604eace9f036e339a724f6e3a0cf431d5fddd5233"
+    },
+    {
+      "role": "generator_v5_refiner",
+      "path": "weights/generation/refiner_v5.pt",
+      "size": 96405,
+      "sha256": "fa624f411eb47c52983eb9eaf50b50132289e39331c18c82e9c0247dd7712263"
+    },
+    {
+      "role": "C-503",
+      "path": "weights/classification/C-503.pt",
+      "size": 578396896,
+      "sha256": "3912315a506d3e33fe285c3e851418cba3fc337c86fa5b189abebef2b6371353"
+    },
+    {
+      "role": "C-1208",
+      "path": "weights/classification/C-1208.pt",
+      "size": 578396896,
+      "sha256": "492a5c07e7d02a9f96effe2bb21d017a25151ead00df025f6fa453cc0e8b8603"
+    },
+    {
+      "role": "C-2026",
+      "path": "weights/classification/C-2026.pt",
+      "size": 578396896,
+      "sha256": "a0f03ca61d466290fadb79602bf8e4c9ed04171e0ae06a8b4ce7bb7906b18597"
+    },
+    {
+      "role": "R-503",
+      "path": "weights/classification/R-503.pt",
+      "size": 579490713,
+      "sha256": "c808b5073e4f484d54bcd062f50d27e8984edd1f12334a919b16d848c1d7121c"
+    },
+    {
+      "role": "R-1208",
+      "path": "weights/classification/R-1208.pt",
+      "size": 579490713,
+      "sha256": "90f02f79e93f3b865d2910b3f60311df4a3577a2dc79cd58aea1374ff14e7ebf"
+    },
+    {
+      "role": "TotalSegmentator-297",
+      "path": "weights/totalsegmentator/Dataset297_TotalSegmentator_total_3mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth",
+      "size": 164939235,
+      "sha256": "1e38e40356adc2706a662e365405a97f862d62a7da65f6bf81d025aee1b979ac"
+    },
+    {
+      "role": "TotalSegmentator-298",
+      "path": "weights/totalsegmentator/Dataset298_TotalSegmentator_total_6mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth",
+      "size": 164951587,
+      "sha256": "3489323a4b759506ab46b489eb78b72142f2143aea6e6d828604d754bd7a9270"
+    }
+  ]
+}

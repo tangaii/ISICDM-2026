@@ -1,0 +1,11 @@
+{
+  "recipe": "v2",
+  "epochs": 40,
+  "batch": 128,
+  "slices": 80,
+  "seed": 3107,
+  "precision": "bf16",
+  "channels_last": false,
+  "patience": 8,
+  "min_epochs": 12
+}

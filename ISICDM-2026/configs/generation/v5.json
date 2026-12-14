@@ -1,0 +1,12 @@
+{
+  "epochs": 24,
+  "min_epochs": 10,
+  "patience": 6,
+  "batch": 64,
+  "patches_per_case": 12,
+  "workers": 4,
+  "learning_rate": 0.0007,
+  "minimum_learning_rate": 0.00008,
+  "weight_decay": 0.0002,
+  "minimum_improvement_hu": 0.025
+}

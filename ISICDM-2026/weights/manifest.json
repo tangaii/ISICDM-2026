@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "role": "generator_v2",
+      "path": "generation/generator_v2.pt",
+      "size": 1064701,
+      "sha256": "35e6a60597f5e318cfd6c5b3595a07ef96890b7161953c65be7573218ff273ce",
+      "kind": "frozen_inference",
+      "purpose": "CTA synthesis",
+      "source": "ISICDM 2026 frozen submission",
+      "distribution": "Author release approval pending",
+      "license": "Author release terms pending"
+    },
+    {
+      "role": "generator_v4",
+      "path": "generation/generator_v4.pt",
+      "size": 3192741,
+      "sha256": "a85aa1e0f5ca1dadf276b1e604eace9f036e339a724f6e3a0cf431d5fddd5233",
+      "kind": "frozen_inference",
+      "purpose": "CTA synthesis",
+      "source": "ISICDM 2026 frozen submission",
+      "distribution": "Author release approval pending",
+      "license": "Author release terms pending"
+    },
+    {
+      "role": "generator_v5_refiner",
+      "path": "generation/refiner_v5.pt",
+      "size": 96405,
+      "sha256": "fa624f411eb47c52983eb9eaf50b50132289e39331c18c82e9c0247dd7712263",
+      "kind": "frozen_inference",
+      "purpose": "CTA synthesis",
+      "source": "ISICDM 2026 frozen submission",
+      "distribution": "Author release approval pending",
+      "license": "Author release terms pending"
+    },
+    {
+      "role": "C-503",
+      "path": "classification/C-503.pt",
+      "size": 578396896,
+      "sha256": "3912315a506d3e33fe285c3e851418cba3fc337c86fa5b189abebef2b6371353",
+      "kind": "frozen_inference",
+      "purpose": "dissection classification",
+      "source": "ISICDM 2026 frozen submission",
+      "distribution": "Local audit only. Frozen training metadata contains internal filesystem paths.",
+      "license": "Author release terms pending, including FlexiCT derivative rights"
+    },
+    {
+      "role": "C-1208",
+      "path": "classification/C-1208.pt",
+      "size": 578396896,
+      "sha256": "492a5c07e7d02a9f96effe2bb21d017a25151ead00df025f6fa453cc0e8b8603",
+      "kind": "frozen_inference",
+      "purpose": "dissection classification",
+      "source": "ISICDM 2026 frozen submission",
+      "distribution": "Local audit only. Frozen training metadata contains internal filesystem paths.",
+      "license": "Author release terms pending, including FlexiCT derivative rights"
+    },
+    {
+      "role": "C-2026",
+      "path": "classification/C-2026.pt",
+      "size": 578396896,
+      "sha256": "a0f03ca61d466290fadb79602bf8e4c9ed04171e0ae06a8b4ce7bb7906b18597",
+      "kind": "frozen_inference",
+      "purpose": "dissection classification",
+      "source": "ISICDM 2026 frozen submission",
+      "distribution": "Local audit only. Frozen training metadata contains internal filesystem paths.",
+      "license": "Author release terms pending, including FlexiCT derivative rights"
+    },
+    {
+      "role": "R-503",
+      "path": "classification/R-503.pt",
+      "size": 579490713,
+      "sha256": "c808b5073e4f484d54bcd062f50d27e8984edd1f12334a919b16d848c1d7121c",
+      "kind": "frozen_inference",
+      "purpose": "dissection classification",
+      "source": "ISICDM 2026 frozen submission",
+      "distribution": "Local audit only. Frozen training metadata contains internal filesystem paths.",
+      "license": "Author release terms pending, including FlexiCT derivative rights"
+    },
+    {
+      "role": "R-1208",
+      "path": "classification/R-1208.pt",
+      "size": 579490713,
+      "sha256": "90f02f79e93f3b865d2910b3f60311df4a3577a2dc79cd58aea1374ff14e7ebf",
+      "kind": "frozen_inference",
+      "purpose": "dissection classification",
+      "source": "ISICDM 2026 frozen submission",
+      "distribution": "Local audit only. Frozen training metadata contains internal filesystem paths.",
+      "license": "Author release terms pending, including FlexiCT derivative rights"
+    },
+    {
+      "role": "TotalSegmentator-297",
+      "path": "totalsegmentator/Dataset297_TotalSegmentator_total_3mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth",
+      "size": 164939235,
+      "sha256": "1e38e40356adc2706a662e365405a97f862d62a7da65f6bf81d025aee1b979ac",
+      "kind": "frozen_inference",
+      "purpose": "aortic prior from NCCT",
+      "source": "ISICDM 2026 frozen submission",
+      "distribution": "Install from the upstream weight archive and validate each local file.",
+      "license": "Apache-2.0 (TotalSegmentator total task)",
+      "upstream_download": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset297_TotalSegmentator_total_3mm_1559subj.zip"
+    },
+    {
+      "role": "TotalSegmentator-298",
+      "path": "totalsegmentator/Dataset298_TotalSegmentator_total_6mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth",
+      "size": 164951587,
+      "sha256": "3489323a4b759506ab46b489eb78b72142f2143aea6e6d828604d754bd7a9270",
+      "kind": "frozen_inference",
+      "purpose": "aortic prior from NCCT",
+      "source": "ISICDM 2026 frozen submission",
+      "distribution": "Install from the upstream weight archive and validate each local file.",
+      "license": "Apache-2.0 (TotalSegmentator total task)",
+      "upstream_download": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset298_TotalSegmentator_total_6mm_1559subj.zip"
+    },
+    {
+      "role": "FlexiCT-3D",
+      "path": "pretrained/FlexiCT-3D.safetensors",
+      "kind": "training_initialization",
+      "purpose": "shared encoder initialization",
+      "size": 576020060,
+      "sha256": "973b7046328e65fb13899896903c60aba0abb5e0031238e533bfa61989ae7a47",
+      "source": "https://huggingface.co/ricklisz123/FlexiCT-3D/tree/c1193169378523b7aa560c8fa620857f1808cf4e",
+      "distribution": "Private local training copy. Obtain the original file from the authors' model repository.",
+      "license": "CC BY-NC-ND 4.0, with original dataset terms where applicable",
+      "upstream_download": "https://huggingface.co/ricklisz123/FlexiCT-3D/resolve/c1193169378523b7aa560c8fa620857f1808cf4e/model.safetensors"
+    },
+    {
+      "role": "Dataset297_TotalSegmentator_total_3mm_1559subj/dataset.json",
+      "path": "totalsegmentator/Dataset297_TotalSegmentator_total_3mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/dataset.json",
+      "kind": "segmentation_config",
+      "purpose": "nnU-Net dataset and plan metadata",
+      "size": 3796,
+      "sha256": "e804e08ad8912e3a6f541741c8c78799d75acbd3f4f3f18ff5f211bbd3da961a",
+      "source": "ISICDM 2026 frozen submission",
+      "distribution": "Install from the upstream weight archive and validate each local file.",
+      "license": "Apache-2.0 (TotalSegmentator total task)",
+      "upstream_download": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset297_TotalSegmentator_total_3mm_1559subj.zip"
+    },
+    {
+      "role": "Dataset297_TotalSegmentator_total_3mm_1559subj/plans.json",
+      "path": "totalsegmentator/Dataset297_TotalSegmentator_total_3mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/plans.json",
+      "kind": "segmentation_config",
+      "purpose": "nnU-Net dataset and plan metadata",
+      "size": 7110,
+      "sha256": "d1cb3c15f53dc36fdb618e0f9082573d1f50b74a9b5fa73094ac8680845839f1",
+      "source": "ISICDM 2026 frozen submission",
+      "distribution": "Install from the upstream weight archive and validate each local file.",
+      "license": "Apache-2.0 (TotalSegmentator total task)",
+      "upstream_download": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset297_TotalSegmentator_total_3mm_1559subj.zip"
+    },
+    {
+      "role": "Dataset298_TotalSegmentator_total_6mm_1559subj/dataset.json",
+      "path": "totalsegmentator/Dataset298_TotalSegmentator_total_6mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/dataset.json",
+      "kind": "segmentation_config",
+      "purpose": "nnU-Net dataset and plan metadata",
+      "size": 3796,
+      "sha256": "e804e08ad8912e3a6f541741c8c78799d75acbd3f4f3f18ff5f211bbd3da961a",
+      "source": "ISICDM 2026 frozen submission",
+      "distribution": "Install from the upstream weight archive and validate each local file.",
+      "license": "Apache-2.0 (TotalSegmentator total task)",
+      "upstream_download": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset298_TotalSegmentator_total_6mm_1559subj.zip"
+    },
+    {
+      "role": "Dataset298_TotalSegmentator_total_6mm_1559subj/plans.json",
+      "path": "totalsegmentator/Dataset298_TotalSegmentator_total_6mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/plans.json",
+      "kind": "segmentation_config",
+      "purpose": "nnU-Net dataset and plan metadata",
+      "size": 6898,
+      "sha256": "bfd9ab6cfc0e094ced3aff7d7ad23e00e4d50376110b9fdfce0fbca5564c8ca8",
+      "source": "ISICDM 2026 frozen submission",
+      "distribution": "Install from the upstream weight archive and validate each local file.",
+      "license": "Apache-2.0 (TotalSegmentator total task)",
+      "upstream_download": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset298_TotalSegmentator_total_6mm_1559subj.zip"
+    }
+  ],
+  "derived_training_inputs": [
+    {
+      "role": "generator_v1_anchor",
+      "source": "generator_v4.pt at previous.anchor",
+      "kind": "extractable_initialization_dependency",
+      "purpose": "V3 blend anchor",
+      "handling": "The generation training entry extracts this state into the private run and verifies its tensor and file SHA256. The fitting initialization is declared separately in the original adaptation plan."
+    }
+  ]
+}

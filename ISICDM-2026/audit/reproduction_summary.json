@@ -1,0 +1,572 @@
+{
+  "status": "PARTIAL_COMPLETE",
+  "system": "V5+E16 G2",
+  "scope": "Local reproduction on authorized development data",
+  "immutable_inputs": {
+    "original_project_modified": false,
+    "remote_repository_modified": false,
+    "formal_competition_inputs_or_labels_read_in_this_run": false,
+    "frozen_config_sha256": {
+      "final_system.json": "428528c68b561601d7268332a82af82f1320715fefa69495d582f89d6430ab1c",
+      "inference_protocol.json": "41094f25234e67f9c36585a0e5561abbf79a17927292df928a0e2376210273d5"
+    },
+    "original_acceptance_records": {
+      "engineering_fix_acceptance": "ENGINEERING_FIXES_COMPLETE_AUDITED",
+      "reproduction_acceptance": "PASS",
+      "submission_acceptance": "PASS"
+    }
+  },
+  "synthesis_lineage": {
+    "source": "https://github.com/Estrella-yun/ISICDM-2026-Challenge-4/tree/f67509964336207797cf3bbd5a1b903d8751e50e",
+    "global_architecture": "2.5D five-slice residual U-Net",
+    "anchor_origin": "Frozen V4 bundle, previous.anchor",
+    "anchor_tensor_sha256": "8d6a895d1280cef7c1a187db8d98061f5b768e6376f563cb9b42911b295eeeec",
+    "blend_rule": "linear interpolation in prediction space, base with V3 at 0.75, then that result with V4 at 0.25",
+    "auxiliary_generator": "V2, independent seeded initialization",
+    "aortic_prior": "TotalSegmentator total 3 mm with 6 mm localization, using NCCT",
+    "refiner": "3D dilated residual refiner with NCCT, base, auxiliary-minus-base, and soft prior",
+    "v5_fixed_gain": 1.0
+  },
+  "classification_lineage": {
+    "global_branch": "System C, three independently fitted DeltaFusion members",
+    "local_branch": "E15 G1, originally trained as E14 G2",
+    "fusion": "FP64 SciPy expit, within-branch probability means, branch weights 0.5 and 0.5",
+    "decision_threshold": 0.5,
+    "final_member_profiles": {
+      "C-503": [
+        20,
+        600
+      ],
+      "C-1208": [
+        20,
+        800
+      ],
+      "C-2026": [
+        20,
+        400
+      ],
+      "R-503": [
+        15,
+        600
+      ],
+      "R-1208": [
+        15,
+        600
+      ]
+    },
+    "profile_value_order": [
+      "fitting_epoch_budget",
+      "original_checkpoint_update"
+    ]
+  },
+  "training": {
+    "synthesis_fit_tuning_validation_cases": [
+      128,
+      32,
+      40
+    ],
+    "classifier_fit_validation_cases": [
+      158,
+      40
+    ],
+    "exact_duplicate_pairs_removed_from_classification": 2,
+    "five_folds": {
+      "membership_and_group_isolation": "PASS",
+      "held_sizes": [
+        31,
+        32,
+        32,
+        32,
+        31
+      ],
+      "membership_sha256": "2d54d3b1fd32174320d8516e10623b3b6502b39db46eab07ee972e65d9f75cd8",
+      "fitting": "PENDING_SYNTHESIS"
+    },
+    "v2": {
+      "status": "COMPLETE",
+      "epochs": 17,
+      "best_epoch": 9,
+      "strict_reload": true,
+      "retrained_weight_sha256": "cf5b87c9a04f78e1a4b94d61c8e8ded72a21cf3366b550c8f0555c5dab4989c6",
+      "fit_time_minutes": 4.411333333333333,
+      "selection": {
+        "scope": "32 paired generator tuning cases",
+        "frozen": {
+          "metrics": {
+            "mae_hu": 58.48429724574089,
+            "soft_tissue_mae_hu": 61.02298698619621,
+            "identity_mae_hu": 65.88072081406911
+          },
+          "selection_score": 59.245904167877484,
+          "checkpoint_sha256": "35e6a60597f5e318cfd6c5b3595a07ef96890b7161953c65be7573218ff273ce"
+        },
+        "retrained": {
+          "metrics": {
+            "mae_hu": 60.26651461919149,
+            "soft_tissue_mae_hu": 63.653998143540115,
+            "identity_mae_hu": 65.88072081406911
+          },
+          "selection_score": 61.28275967649608,
+          "checkpoint_sha256": "cf5b87c9a04f78e1a4b94d61c8e8ded72a21cf3366b550c8f0555c5dab4989c6"
+        }
+      }
+    },
+    "v3": {
+      "status": "SMOKE_PASS",
+      "epochs": 1,
+      "strict_reload": true,
+      "weight_sha256": "e5372c85a72debdfd76133feea84a2a84c46922aaf79350ba6ebb1c22f36bc5e"
+    },
+    "v4": {
+      "status": "SMOKE_PASS",
+      "epochs": 1,
+      "strict_reload": true,
+      "weight_sha256": "447ced95a9953ff9db6f41c768d6b8098fc9edf94d3cb58753b47fdc11d9aff8"
+    },
+    "v5": {
+      "status": "SMOKE_PASS",
+      "epochs": 1,
+      "steps": 1,
+      "strict_reload": true,
+      "weight_sha256": "63734134e6f53aef640ccc84def546a462794f860bd5b840fd96873c68714ce4"
+    },
+    "v5_reference_context_from_native_cta": {
+      "quality_control": "PASS",
+      "sample_count": 1,
+      "reference_context_exact": true
+    },
+    "C-503": {
+      "status": "SMOKE_PASS",
+      "epochs": 1,
+      "steps": 1,
+      "strict_reload": true,
+      "weight_sha256": "f70f053e45bcfb0f985919b4af3df0bcee6de3919d211c4131bd5a563bf85228"
+    },
+    "C-1208": {
+      "status": "PENDING_SYNTHESIS",
+      "epochs": 0
+    },
+    "C-2026": {
+      "status": "PENDING_SYNTHESIS",
+      "epochs": 0
+    },
+    "R-503": {
+      "status": "SMOKE_PASS",
+      "epochs": 1,
+      "steps": 1,
+      "strict_reload": true,
+      "weight_sha256": "4e21f663ebd287e3bbf157b0e1e099f6f84a5c4fbf93aac9ee820707d6cde7ec"
+    },
+    "R-1208": {
+      "status": "PENDING_SYNTHESIS",
+      "epochs": 0
+    },
+    "full_training_blocker": "The inspected public and local exports lack the original V3/V4 fitting profiles and their initialization provenance.",
+    "full_training_entry": "Invoked from outside the project. V2 strictly reloaded and the original V3/V4 profiles were required.",
+    "blocker_fields": [
+      "initialization source and hash",
+      "epoch and early-stopping budget",
+      "batch and sampling parameters",
+      "seed and precision"
+    ],
+    "frozen_blend_policy_for_retraining": "Record tuning-selection scores and keep the two original inference fractions."
+  },
+  "inference": {
+    "source_snapshot_sha256": "41129835896fe8b36899e115902c6fd154d5818198e8281b768228841f78b523",
+    "frozen_dev_single": {
+      "status": "PASS",
+      "cases": 40,
+      "shards": 1,
+      "new_member_forwards": 200
+    },
+    "frozen_dev_dual": {
+      "status": "COMPLETE",
+      "cases": 40,
+      "new_member_forwards": 200,
+      "shards": 2
+    },
+    "independent_single_file_and_resume": {
+      "cases": 1,
+      "first_member_forwards": 5,
+      "resumed_member_forwards": 0
+    },
+    "new_vs_original_cold_start": {
+      "cases": 2,
+      "equal_geometry_counts": {
+        "shape": 2,
+        "affine": 2,
+        "dtype_and_scaling": 2,
+        "qform": 2,
+        "sform": 2
+      },
+      "identical_voxel_cases": 2,
+      "different_voxels": 0,
+      "compared_voxels": 434634752,
+      "volume_max_abs_hu": 0.0,
+      "volume_mean_abs_hu": 0.0,
+      "compressed_sha256_matches": 0,
+      "uncompressed_sha256_matches": 2,
+      "identical_prior_counts": {
+        "plain": 2,
+        "mask": 2,
+        "affine": 2,
+        "soft": 2
+      },
+      "identical_component_counts": {
+        "v4_int16_sha256": 2,
+        "v2_int16_sha256": 2
+      },
+      "prediction_max_abs_difference": {
+        "z_c": 0.0,
+        "z_r": 0.0,
+        "p_c_members": 0.0,
+        "p_r_members": 0.0,
+        "p_c": 0.0,
+        "p_r": 0.0,
+        "p_final": 0.0,
+        "predicted_label": 0
+      },
+      "class_changes": 0
+    },
+    "new_vs_archived_development": {
+      "cases": 40,
+      "equal_geometry_counts": {
+        "shape": 40,
+        "affine": 40,
+        "dtype_and_scaling": 40,
+        "qform": 40,
+        "sform": 40
+      },
+      "identical_voxel_cases": 40,
+      "different_voxels": 0,
+      "compared_voxels": 6857424896,
+      "volume_max_abs_hu": 0.0,
+      "volume_mean_abs_hu": 0.0,
+      "compressed_sha256_matches": 0,
+      "identical_prior_counts": {
+        "plain": 40,
+        "mask": 40,
+        "affine": 40,
+        "soft": 40
+      },
+      "prediction_max_abs_difference": {
+        "z_c": 0.0,
+        "z_r": 0.0,
+        "p_c_members": 6.983384848169294e-08,
+        "p_r_members": 0.0,
+        "p_c": 3.480370258657217e-08,
+        "p_r": 0.0,
+        "p_final": 1.7401851293286086e-08,
+        "predicted_label": 0
+      },
+      "class_changes": 0
+    },
+    "single_vs_dual": {
+      "cases": 40,
+      "equal_geometry_counts": {
+        "shape": 40,
+        "affine": 40,
+        "dtype_and_scaling": 40,
+        "qform": 40,
+        "sform": 40
+      },
+      "identical_voxel_cases": 40,
+      "different_voxels": 0,
+      "compared_voxels": 6857424896,
+      "volume_max_abs_hu": 0.0,
+      "volume_mean_abs_hu": 0.0,
+      "compressed_sha256_matches": 0,
+      "uncompressed_sha256_matches": 40,
+      "identical_prior_counts": {
+        "plain": 40,
+        "mask": 40,
+        "affine": 40,
+        "soft": 40
+      },
+      "identical_component_counts": {
+        "v2_int16_sha256": 40,
+        "v4_int16_sha256": 40
+      },
+      "prediction_max_abs_difference": {
+        "z_c": 0.0,
+        "z_r": 0.0,
+        "p_c_members": 0.0,
+        "p_r_members": 0.0,
+        "p_c": 0.0,
+        "p_r": 0.0,
+        "p_final": 0.0,
+        "predicted_label": 0
+      },
+      "class_changes": 0
+    },
+    "installable_stack_vs_original_stack": {
+      "cases": 40,
+      "equal_geometry_counts": {
+        "shape": 40,
+        "affine": 40,
+        "dtype_and_scaling": 40,
+        "qform": 40,
+        "sform": 40
+      },
+      "identical_voxel_cases": 40,
+      "different_voxels": 0,
+      "compared_voxels": 6857424896,
+      "volume_max_abs_hu": 0.0,
+      "volume_mean_abs_hu": 0.0,
+      "compressed_sha256_matches": 0,
+      "uncompressed_sha256_matches": 40,
+      "identical_prior_counts": {
+        "plain": 40,
+        "mask": 40,
+        "affine": 40,
+        "soft": 40
+      },
+      "identical_component_counts": {
+        "v2_int16_sha256": 40,
+        "v4_int16_sha256": 40
+      },
+      "prediction_max_abs_difference": {
+        "z_c": 0.0,
+        "z_r": 0.0,
+        "p_c_members": 0.0,
+        "p_r_members": 0.0,
+        "p_c": 0.0,
+        "p_r": 0.0,
+        "p_final": 0.0,
+        "predicted_label": 0
+      },
+      "class_changes": 0
+    },
+    "gzip_note": "Compression headers or parameters vary by run. Decompressed content is checked independently.",
+    "retrained_system": "PENDING_SYNTHESIS_AND_FIVE_FINAL_MEMBERS"
+  },
+  "weight_inventory": {
+    "status": "PASS",
+    "frozen_weights": 10,
+    "retrained_weights": 0,
+    "training_initializations": 1,
+    "verified_bytes": 3804458443,
+    "verified_files": 15
+  },
+  "figures": {
+    "visualization/figures/全局—局部协同诊断的优势.png": {
+      "size": [
+        3840,
+        2160
+      ],
+      "sha256": "1f88e99e63ee501d9218dfaf01f6bb2fa1b6710b595e4dccd1bc81015e33d24a",
+      "exact_render": true,
+      "installable_stack_exact_render": true,
+      "release_review_pending": true
+    },
+    "visualization/figures/困难病例分析.png": {
+      "size": [
+        3840,
+        2160
+      ],
+      "sha256": "1f7bb02198e2cb11c1209a53b843b30f3fe32ad5dc58559db9fd5ffa3bd4c3bb",
+      "exact_render": true,
+      "installable_stack_exact_render": true,
+      "release_review_pending": true
+    }
+  },
+  "documents": {
+    "docx/ISICDM 2026.pptx": {
+      "sha256": "31ede9314af7f5325cd8b7a253b6f9f0a5cffa850a5d6e71b0541c99a012e8cb",
+      "identical_to_original": true
+    },
+    "docx/获奖证书.jpg": {
+      "sha256": "97f7d6ef7ac3c8792d0c2bb7a6283ba0065ac76f696f08daa77e4c35a9d9b2e8",
+      "identical_to_original": true
+    }
+  },
+  "award": {
+    "team": "Jianwei Zhimai",
+    "award": "Excellence Award",
+    "track": 4
+  },
+  "release_review": {
+    "source_and_config_scan": {
+      "dataset_marker": 0,
+      "private_path": 0,
+      "case_pattern": 0,
+      "secret_pattern": 0
+    },
+    "raw_data_and_runtime_artifacts_in_project": 0,
+    "checkpoint_metadata_counts": {
+      "generator_v2": {
+        "dataset_marker": 0,
+        "private_path": 0,
+        "case_pattern": 0,
+        "secret_pattern": 0
+      },
+      "generator_v4": {
+        "dataset_marker": 0,
+        "private_path": 0,
+        "case_pattern": 0,
+        "secret_pattern": 0
+      },
+      "generator_v5_refiner": {
+        "dataset_marker": 0,
+        "private_path": 0,
+        "case_pattern": 0,
+        "secret_pattern": 0
+      },
+      "C-503": {
+        "dataset_marker": 0,
+        "private_path": 2,
+        "case_pattern": 0,
+        "secret_pattern": 0
+      },
+      "C-1208": {
+        "dataset_marker": 0,
+        "private_path": 2,
+        "case_pattern": 0,
+        "secret_pattern": 0
+      },
+      "C-2026": {
+        "dataset_marker": 0,
+        "private_path": 2,
+        "case_pattern": 0,
+        "secret_pattern": 0
+      },
+      "R-503": {
+        "dataset_marker": 0,
+        "private_path": 1,
+        "case_pattern": 0,
+        "secret_pattern": 0
+      },
+      "R-1208": {
+        "dataset_marker": 0,
+        "private_path": 1,
+        "case_pattern": 0,
+        "secret_pattern": 0
+      },
+      "TotalSegmentator-297": {
+        "dataset_marker": 0,
+        "private_path": 0,
+        "case_pattern": 0,
+        "secret_pattern": 0
+      },
+      "TotalSegmentator-298": {
+        "dataset_marker": 0,
+        "private_path": 0,
+        "case_pattern": 0,
+        "secret_pattern": 0
+      }
+    },
+    "presentation_xml_scan": {
+      "dataset_marker": 0,
+      "private_path": 0,
+      "case_pattern": 0,
+      "secret_pattern": 0
+    },
+    "presentation_privacy_review": "13 slides and notes inspected. Anonymized clinical imagery and institutional branding require release approval.",
+    "license_review": "The FlexiCT-3D initialization uses CC BY-NC-ND 4.0 with applicable dataset terms. Fine-tuned weights and project license require author review.",
+    "ordinary_git_limit": "Git LFS attributes provided. Pending artifacts are excluded from staging by default.",
+    "public_repository": {
+      "url": "https://github.com/tangaii/ISCDM-2026",
+      "method": "read-only tree audit",
+      "main": {
+        "commit": "ad76fc6417f84fea0fdd317c38430f24d77f1da4",
+        "volumetric_image_paths": 124,
+        "likely_accession_filename_matches": 886
+      },
+      "experiment07-recovery": {
+        "commit": "a3b25f3f746021907524885f3d431fed1a593630",
+        "volumetric_image_paths": 19,
+        "likely_accession_filename_matches": 754
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "pytorch": "2.9.0+ppu2.0.0",
+    "installable_dependencies": {
+      "numpy": "1.26.0",
+      "scipy": "1.11.3",
+      "nibabel": "5.4.0",
+      "isal": "1.9.0",
+      "openpyxl": "3.1.5",
+      "scikit-learn": "1.3.2",
+      "safetensors": "0.7.0",
+      "TotalSegmentator": "2.11.0",
+      "nnunetv2": "2.6.2",
+      "SimpleITK": "2.5.2",
+      "dynamic-network-architectures": "0.4.4",
+      "acvl-utils": "0.2.7",
+      "batchgenerators": "0.25.6",
+      "batchgeneratorsv2": "0.3.8",
+      "scikit-image": "0.22.0",
+      "imagecodecs": "2024.12.30",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.8",
+      "Pillow": "12.1.1"
+    },
+    "original_nibabel": "5.5.0",
+    "independent_imports": {
+      "status": "PASS",
+      "cwd_outside_workspace": true,
+      "independent_project_paths": {
+        "infer": "code/infer.py",
+        "generation.aorta_v5": "code/generation/aorta_v5.py",
+        "generation.fit_refiner": "code/generation/fit_refiner.py",
+        "classification.delta_fusion": "code/classification/delta_fusion.py",
+        "classification.rdelta_fusion": "code/classification/rdelta_fusion.py",
+        "classification.train": "code/classification/train.py",
+        "datasets.prepare": "code/datasets/prepare.py",
+        "geometry.geometry": "code/geometry/geometry.py",
+        "evaluation.verify": "code/evaluation/verify.py"
+      },
+      "third_party": {
+        "numpy": {
+          "version": "1.26.0",
+          "origin": "installed site-packages"
+        },
+        "scipy": {
+          "version": "1.11.3",
+          "origin": "installed site-packages"
+        },
+        "nibabel": {
+          "version": "5.4.0",
+          "origin": "installed site-packages"
+        },
+        "torch": {
+          "version": "2.9.0+ppu2.0.0",
+          "origin": "installed site-packages"
+        },
+        "nnunetv2": {
+          "version": "2.6.2",
+          "origin": "installed site-packages"
+        },
+        "totalsegmentator": {
+          "version": "2.11.0",
+          "origin": "installed site-packages"
+        },
+        "openpyxl": {
+          "version": "3.1.5",
+          "origin": "installed site-packages"
+        },
+        "isal": {
+          "version": "1.9.0",
+          "origin": "installed site-packages"
+        }
+      },
+      "python_version": "3.12.3"
+    }
+  },
+  "resources": {
+    "accelerators": 2,
+    "accelerator_model": "PPU-ZW810E",
+    "device_capacity_mib_each": 98304,
+    "cpu_quota_cores": 24,
+    "cgroup_limit_bytes": 180388626432,
+    "v2_torch_peak_allocated_gib": 13.976333618164062,
+    "max_sampled_device_memory_mib": 9741,
+    "cgroup_peak_sampled_rss_bytes": 12065107968,
+    "cgroup_peak_sampled_cache_bytes": 172664414208,
+    "cgroup_oom_kills": 0,
+    "resource_samples": 269,
+    "free_disk_bytes": 1314570043392
+  }
+}

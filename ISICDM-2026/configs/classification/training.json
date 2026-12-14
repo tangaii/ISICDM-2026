@@ -1,0 +1,25 @@
+{
+  "precision": "bf16",
+  "optimizer": "AdamW",
+  "backbone_lr": 0.000008,
+  "head_lr": 0.0002,
+  "weight_decay": 0.05,
+  "scheduler": "constant",
+  "gradient_clip": 1.0,
+  "effective_batch": 4,
+  "system_c": {
+    "seeds": [503, 1208, 2026],
+    "epochs": 20,
+    "microbatch": 4,
+    "validation_epochs": [5, 10, 15, 20],
+    "fold_epochs": {"503": 15, "1208": 20, "2026": 10}
+  },
+  "residual_aorta": {
+    "seeds": [503, 1208],
+    "epochs": 15,
+    "microbatch": 2,
+    "monitor_steps": [200, 400, 600],
+    "checkpoint": "fixed_final_epoch",
+    "features": ["aorta"]
+  }
+}
